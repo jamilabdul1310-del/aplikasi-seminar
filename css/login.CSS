@@ -1,0 +1,251 @@
+/* ================================================
+   auth.css — SiSeminar Login & Registrasi
+   ================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    background: #eef2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 24px;
+}
+
+/* ---- Blobs latar ---- */
+.blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .16;
+    pointer-events: none;
+    animation: drift 13s ease-in-out infinite alternate;
+}
+.blob-1 { width: 380px; height: 380px; background: #4a9eff; top: -100px; left: -100px; animation-delay: 0s; }
+.blob-2 { width: 300px; height: 300px; background: #7b5ea7; bottom: -80px; right: -60px; animation-delay: -5s; }
+.blob-3 { width: 180px; height: 180px; background: #0d6efd; top: 50%; left: 60%; animation-delay: -9s; }
+@keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(28px, 18px) scale(1.07); }
+}
+
+/* ---- Card ---- */
+.auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255, 255, 255, .93);
+    backdrop-filter: blur(16px);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(13, 110, 253, .10), 0 4px 16px rgba(0, 0, 0, .06);
+    padding: 44px 40px 36px;
+    animation: slideUp .5s cubic-bezier(.22, .68, 0, 1.2) both;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Logo ---- */
+.logo-wrap {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #0d6efd, #4a9eff);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 6px 20px rgba(13, 110, 253, .28);
+}
+
+.auth-title { font-size: 1.45rem; font-weight: 700; color: #1a1a2e; margin-bottom: 2px; }
+.auth-sub   { font-size: .82rem;  color: #8a94a6; margin-bottom: 28px; }
+
+/* ---- Step indicator ---- */
+.steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+.step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #a0aec0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700;
+    transition: background .3s, color .3s, box-shadow .3s;
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+}
+.step-dot.active { background: #0d6efd; color: #fff; box-shadow: 0 0 0 4px rgba(13, 110, 253, .18); }
+.step-dot.done   { background: #198754; color: #fff; }
+.step-line {
+    flex: 1; height: 2px; background: #e2e8f0; max-width: 60px;
+    transition: background .4s;
+}
+.step-line.done { background: #198754; }
+
+/* ================================================
+   FIELD — struktur baru:
+   .field-wrap
+     label.field-label
+     .input-wrap          ← posisi relative ada di sini
+       input
+       i.field-icon-left
+       i.field-icon-right
+     span.field-hint
+     .strength-bars
+     ul.req-list
+   ================================================ */
+
+.field-wrap  { margin-bottom: 20px; }
+
+.field-label {
+    display: block;
+    font-size: .8rem; font-weight: 600;
+    color: #64748b; margin-bottom: 6px; letter-spacing: .3px;
+}
+
+/* Wrapper input+ikon — posisi relatif hanya di sini */
+.input-wrap { position: relative; }
+
+.input-wrap input {
+    width: 100%;
+    padding: 13px 44px 13px 44px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: .9rem;
+    background: #f8fafd;
+    color: #1a1a2e;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+    outline: none;
+    display: block;
+}
+.input-wrap input:focus {
+    border-color: #0d6efd;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, .10);
+}
+.input-wrap input.is-error { border-color: #dc3545; background: #fff8f8; }
+.input-wrap input.is-valid { border-color: #198754; background: #f8fff9; }
+
+/* Ikon kiri — selalu center vertikal terhadap input */
+.field-icon-left {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0aec0;
+    font-size: 1rem;
+    pointer-events: none;
+    transition: color .25s;
+    line-height: 1;
+}
+.input-wrap input:focus ~ .field-icon-left { color: #0d6efd; }
+
+/* Ikon kanan (toggle password) */
+.field-icon-right {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0aec0;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: color .2s;
+    line-height: 1;
+}
+.field-icon-right:hover { color: #0d6efd; }
+
+/* Hint teks di bawah input */
+.field-hint {
+    font-size: .75rem;
+    margin-top: 6px;
+    display: block;
+    min-height: 16px;
+    transition: color .2s;
+    padding-left: 2px;
+}
+
+/* ---- Strength bars ---- */
+.strength-bars { display: flex; gap: 4px; margin-top: 8px; }
+.strength-bar  { flex: 1; height: 4px; border-radius: 2px; background: #e2e8f0; transition: background .35s; }
+
+/* ---- Checklist syarat password ---- */
+.req-list { list-style: none; padding: 0; margin: 8px 0 0; font-size: .76rem; }
+.req-list li {
+    display: flex; align-items: center; gap: 6px;
+    color: #a0aec0; transition: color .25s; margin-bottom: 4px;
+}
+.req-list li.ok { color: #198754; }
+.req-list li i  { font-size: .8rem; flex-shrink: 0; }
+
+/* ---- Alert error ---- */
+.alert-custom {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff2f2; border: 1.5px solid #ffc9c9;
+    border-radius: 12px; padding: 12px 16px;
+    font-size: .84rem; color: #c0392b;
+    margin-bottom: 20px;
+    animation: shake .35s ease;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+}
+
+/* ---- Remember me ---- */
+.remember-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 24px; font-size: .84rem; color: #6c757d;
+}
+.remember-row input[type=checkbox] {
+    width: 16px; height: 16px;
+    accent-color: #0d6efd; cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ---- Tombol utama ---- */
+.btn-auth {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, #0d6efd, #4a9eff);
+    color: #fff; border: none; border-radius: 12px;
+    font-size: .95rem; font-weight: 600; letter-spacing: .3px;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 16px rgba(13, 110, 253, .28);
+}
+.btn-auth:hover    { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13, 110, 253, .32); }
+.btn-auth:active   { transform: translateY(0);    box-shadow: 0 4px 12px rgba(13, 110, 253, .22); }
+.btn-auth:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+
+/* ---- Ripple ---- */
+.ripple {
+    position: absolute; border-radius: 50%;
+    background: rgba(255, 255, 255, .32);
+    transform: scale(0); animation: ripple .55s linear;
+    pointer-events: none;
+}
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* ---- Spinner loading ---- */
+.spinner {
+    display: none; width: 18px; height: 18px;
+    border: 2px solid rgba(255, 255, 255, .4);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin .6s linear infinite;
+    margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Divider & footer ---- */
+.auth-divider { border: none; border-top: 1px solid #e9ecef; margin: 22px 0; }
+.footer-link  { text-align: center; font-size: .83rem; color: #8a94a6; }
+.footer-link a { color: #0d6efd; font-weight: 600; text-decoration: none; }
+.footer-link a:hover { text-decoration: underline; }

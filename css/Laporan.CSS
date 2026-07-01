@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════
+   laporan.css — SiSeminar
+   Style khusus halaman Laporan & Pusat Berkas.
+   Sidebar, topbar, dan komponen umum tetap
+   memakai dashboard.css agar tampilan konsisten
+   di seluruh halaman.
+═══════════════════════════════════════════ */
+
+.panel-laporan {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+}
+
+.btn-aksi {
+    min-width: 120px;
+}
+
+.table-laporan thead th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #94a3b8;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.table-laporan td {
+    vertical-align: middle;
+}
